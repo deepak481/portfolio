@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepak Sharma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a modern personal site for a frontend engineer, confident, exact, alive
+   IDEA a product launch page for one engineer: each piece of work shown as a working miniature of the UI it shipped
+   PICTURE a 3D stage of floating product panels (investigation timeline, risk trend, recovery wizard, tokens) that sways and follows the pointer
+   COLOUR deep cobalt night hero; white or ink ground below; cobalt marks, signal orange for threats, green for clean
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT laptop: name and figures across the top, 3D stage full width beneath, then alternating work rows (miniature beside text); phone: everything stacks, stage scaled */
+:root{
+--bg:#0a0f2e;--zone:#0d1438;--ink:#eef1ff;--mute:#aab3d6;
+--panel:#111a46;--card:#172152;--line:#2b3874;
+--cob:#1240e0;--cobt:#8ea6ff;--sig:#ff7a45;--ok:#4ad295;--amb:#ffc24a;
+--sh:rgba(0,0,0,.55)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:700}
+h3{font-size:clamp(22px,2.2vw,28px);font-weight:700;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a:focus-visible,button:focus-visible{outline:3px solid #ffc24a;outline-offset:3px;border-radius:8px}
+
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:99px;background:rgba(10,16,52,.82);border:1px solid rgba(255,255,255,.14);color:#fff;width:max-content;max-width:calc(100% - 24px);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav .me{font:700 16px "Space Grotesk",sans-serif;text-decoration:none;white-space:nowrap;margin-right:8px}
+nav .links{display:flex;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;padding:9px 13px;font-size:14px;border-radius:99px;color:#d7defc}
+nav .links a:hover{background:rgba(255,255,255,.12);color:#fff}
+
+.hero{position:relative;color:#fff;border-radius:0 0 clamp(24px,4vw,48px) clamp(24px,4vw,48px);background:radial-gradient(900px 520px at 78% 40%,rgba(48,92,255,.55),transparent 65%),radial-gradient(700px 400px at 10% 0%,rgba(18,64,224,.5),transparent 70%),linear-gradient(180deg,#081150 0%,#0a0f2e 100%);padding-top:clamp(104px,12vw,140px);padding-bottom:0;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(56px,9vw,124px);line-height:.92;letter-spacing:-.035em}
+.role{font:600 clamp(19px,2vw,24px)/1.3 "Space Grotesk",sans-serif;margin-top:18px;color:#c9d4ff}
+.intro{margin-top:14px;max-width:58ch;font-size:17px;color:#dfe5ff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);color:#fff;transition:transform .2s}
+.btn.solid{background:#fff;color:#0b1a6b;border-color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.figs div{padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.figs b{display:block;font:700 clamp(26px,2.8vw,38px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:#c9d2f5;line-height:1.35;display:block;margin-top:8px}
+
+.stage{position:relative;height:clamp(300px,29vw,400px);margin-bottom:clamp(24px,3vw,40px);margin-top:clamp(24px,4vw,48px);perspective:1500px;perspective-origin:50% 20%}
+.rig{position:absolute;inset:2% 6% 8% 6%;transform-style:preserve-3d;transform:rotateX(calc(24deg - var(--py,0)*6deg)) rotateY(calc(-14deg + var(--px,0)*10deg)) rotateZ(3deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sway{position:absolute;inset:0;transform-style:preserve-3d;animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotateY(-4deg) translateY(0)}to{transform:rotateY(5deg) translateY(-14px)}}
+.gp{position:absolute;border-radius:16px;background:rgba(18,28,78,.92);border:1px solid rgba(255,255,255,.16);box-shadow:0 40px 80px -30px rgba(0,0,0,.7);padding:14px;color:#eef1ff;font-size:13px}
+.gp h4{margin:0 0 10px;font:600 14px Inter,sans-serif;display:flex;justify-content:space-between;gap:8px}
+.gp h4 em{font-style:normal;font-weight:600;color:#ff7a45;background:rgba(255,122,69,.14);padding:2px 8px;border-radius:99px;font-size:12px;white-space:nowrap}
+.g1{left:0;top:6%;width:34%;transform:translateZ(-80px)}
+.g2{left:22%;top:12%;width:56%;transform:translateZ(0)}
+.g3{right:0;top:38%;width:30%;transform:translateZ(150px)}
+.g4{left:4%;top:58%;width:26%;transform:translateZ(110px)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px}
+.bars div{flex:1;display:flex;flex-direction:column-reverse;border-radius:4px;overflow:hidden}
+.bars i{display:block}
+.g2 svg{display:block;width:100%;height:auto}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.st li{display:flex;align-items:center;gap:8px;color:#c9d2f5}
+.st li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3)}
+.st li.ok::before{background:#86a0ff;border-color:#86a0ff}
+.st li.now{color:#fff;font-weight:600}.st li.now::before{border:4px solid #ff7a45}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sw i{height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.2)}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--mute);font-size:17px;max-width:62ch}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--cobt);background:color-mix(in srgb,var(--cobt) 12%,transparent);padding:4px 10px;border-radius:99px;margin-bottom:14px}
+
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.row.flip .viz{order:2}
+.row .txt p{color:var(--mute);margin-top:12px}
+.row ul{margin:16px 0 0;padding-left:18px;display:grid;gap:8px}
+.kpi{display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:20px}
+.kpi b{display:block;font:700 30px/1 "Space Grotesk",sans-serif;color:var(--cobt);white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+
+.viz{position:relative;border-radius:24px;background:radial-gradient(500px 300px at 80% 0%,color-mix(in srgb,var(--cob) 16%,transparent),transparent 70%),var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,36px);perspective:1200px;min-height:360px;display:grid;align-items:center}
+.tilt{transform-style:preserve-3d;transform:rotateX(calc(8deg - var(--ty,0)*8deg)) rotateY(calc(-10deg + var(--tx,0)*14deg));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.w2{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 50px -28px var(--sh);overflow:hidden}
+.wb{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;flex-wrap:wrap}
+.wb .d{display:flex;gap:5px}.wb .d i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.wb em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;color:var(--sig);background:color-mix(in srgb,var(--sig) 12%,transparent)}
+.wb em.okc{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+
+.feat{border-top:0;display:block}
+.feat .viz{min-height:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px 0;font-size:13px;color:var(--mute)}
+.leg span{display:flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.fig{position:relative;min-height:clamp(300px,30vw,380px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.story{list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:1px solid var(--line)}
+.story li{padding:12px;border-radius:12px;border:1.5px solid transparent;transition:border-color .3s,background .3s}
+.story li.on{border-color:var(--sig);background:color-mix(in srgb,var(--sig) 7%,transparent)}
+.story b{display:flex;align-items:center;gap:8px;font-size:15px}
+.story b i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--sig);color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center;font-style:normal}
+.story p{font-size:14px;color:var(--mute);margin-top:6px}
+.sum{padding:0 14px 14px;font-size:15px}.sum b{color:var(--ok)}
+.featxt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,3vw,40px)}
+.featxt p{color:var(--mute);margin-top:12px}
+.featxt ul{margin:0;padding-left:18px;display:grid;gap:8px}
+
+.rbg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.rbs{list-style:none;margin:0;padding:14px;display:grid;gap:4px;border-right:1px solid var(--line);font-size:14px}
+.rbs li{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;color:var(--mute)}
+.rbs li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);box-sizing:border-box}
+.rbs li.ok{color:var(--ink)}.rbs li.ok::before{background:var(--cobt);border-color:var(--cobt)}
+.rbs li.now{color:var(--ink);font-weight:600;background:color-mix(in srgb,var(--sig) 9%,transparent)}.rbs li.now::before{border:5px solid var(--sig)}
+.tree{padding:14px;font-size:14px;display:grid;gap:3px;align-content:start}
+.tree div{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.tree .l1{padding-left:16px}.tree .l2{padding-left:32px}.tree .l3{padding-left:48px}
+.tree div::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line)}
+.tree .ck::before{background:var(--cobt);border-color:var(--cobt);box-shadow:inset 0 0 0 3px var(--card)}
+.tree .fo::before{border-radius:3px 3px 4px 4px;background:color-mix(in srgb,var(--amb) 35%,transparent);border-color:var(--amb)}
+.runp{margin:-28px 0 0 22%;transform:translateZ(70px);padding:14px}
+.runp h5{margin:0 0 10px;font:600 14px Inter,sans-serif;display:flex;justify-content:space-between}
+.rr{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px;padding:4px 0}
+.rr .t{height:8px;border-radius:99px;background:var(--panel);overflow:hidden}
+.rr .t i{display:block;height:100%;width:var(--w);background:var(--cobt);border-radius:99px;animation:fill 6s ease-in-out infinite;animation-delay:var(--dl)}
+.rr span:last-child{text-align:right;color:var(--mute);white-space:nowrap}
+@keyframes fill{0%{width:0}55%,100%{width:var(--w)}}
+
+.provs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;transform-style:preserve-3d}
+.prov{border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:14px;font-weight:600;transition:border-color .3s,transform .3s;background:var(--card)}
+.prov i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;font:700 14px Inter,sans-serif;font-style:normal;color:#fff;margin-bottom:10px}
+.prov small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.prov.on{border-color:var(--cobt);transform:translateY(-4px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);white-space:nowrap}
+.ana{display:flex;align-items:center;gap:14px;margin:0 14px 14px;padding:14px;border-radius:12px;background:var(--panel)}
+.ring{flex:none;width:44px;height:44px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--sig);animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ana b{display:block}.ana small{color:var(--mute);font-size:13px}
+
+.xp{position:relative;padding-bottom:44px}
+.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{text-align:left;font-weight:600;color:var(--mute);padding:9px 14px;border-bottom:1px solid var(--line)}
+.tb td{padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tb .n{font-variant-numeric:tabular-nums}
+.add{color:var(--ok)}.del{color:var(--sig)}.mod{color:var(--amb)}
+.sev{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;color:var(--sig);background:color-mix(in srgb,var(--sig) 12%,transparent)}
+.sev.lo{color:var(--cobt);background:color-mix(in srgb,var(--cobt) 12%,transparent)}
+.modl{position:absolute;right:0;bottom:0;width:58%;padding:14px;transform:translateZ(110px);animation:plug 7s ease-in-out infinite}
+.modl h5{margin:0 0 4px;font:600 14px Inter,sans-serif}
+.modl small{color:var(--mute);font-size:12px;display:block;margin-bottom:10px}
+.modl .bars{height:80px;gap:5px}
+@keyframes plug{0%{opacity:0;transform:translateZ(110px) translateX(40px)}12%,88%{opacity:1;transform:translateZ(110px) translateX(0)}100%{opacity:0;transform:translateZ(110px) translateX(40px)}}
+
+.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 30px -20px var(--sh)}
+.mini:nth-child(3n+1){transform:translateZ(20px)}.mini:nth-child(3n+2){transform:translateZ(50px)}.mini:nth-child(3n){transform:translateZ(80px)}
+.sk2{position:absolute;inset:0;display:grid;grid-template-columns:22% 1fr;grid-template-rows:16% 1fr}
+.sk2 .tp{grid-column:1/-1}
+.sk2 .bd{padding:10%;display:flex;align-items:flex-end;gap:8%}
+.sk2 .bd i{flex:1;border-radius:3px 3px 0 0}
+.lt{background:#fff}.lt .tp{background:#eef2ff}.lt .sd{background:#f5f7ff;border-right:1px solid #e3e8fb}.lt .bd i{background:#1240e0}.lt .bd i:nth-child(2){background:#df4a10}
+.dk{background:#0d1330;clip-path:inset(0 100% 0 0);animation:sweep 8s ease-in-out infinite;animation-delay:var(--dl)}
+.dk .tp{background:#141c40}.dk .sd{background:#10173a;border-right:1px solid #26305c}.dk .bd i{background:#86a0ff}.dk .bd i:nth-child(2){background:#ff7a45}
+@keyframes sweep{0%,10%{clip-path:inset(0 100% 0 0)}35%,70%{clip-path:inset(0 0 0 0)}95%,100%{clip-path:inset(0 100% 0 0)}}
+.tokr{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;transform:translateZ(60px)}
+.tokr span{display:flex;align-items:center;gap:6px;font:500 13px ui-monospace,Menlo,monospace;padding:5px 10px 5px 6px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.tokr i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line)}
+
+.shg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.doc{position:relative;margin:14px;padding:16px 14px;background:#1d2656;border:1px solid var(--line);border-radius:6px;transform:rotate(-1.2deg)}
+.doc .dl{height:9px;border-radius:3px;background:#3a4785;margin:9px 0}
+.doc .dl.h{height:13px;width:60%;background:#5d6bb0}
+.hl{position:absolute;left:8px;right:8px;top:0;height:21px;border:2px solid var(--cobt);border-radius:5px;background:color-mix(in srgb,var(--cobt) 12%,transparent);transition:top .5s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.hl.low{border-color:var(--sig);background:color-mix(in srgb,var(--sig) 12%,transparent)}
+.fl{padding:10px 14px 14px 0;display:grid;gap:4px;align-content:start}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:2px 10px;padding:7px 10px;border-radius:8px;font-size:13px;border:1.5px solid transparent;transition:background .3s,border-color .3s}
+.fr b{font-weight:600}
+.fr small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.fr .c{text-align:right;font-weight:600;color:var(--ok);font-variant-numeric:tabular-nums}
+.fr.low .c{color:var(--sig)}
+.fr.on{background:color-mix(in srgb,var(--cobt) 10%,transparent);border-color:var(--cobt)}
+.fr.low.on{background:color-mix(in srgb,var(--sig) 9%,transparent);border-color:var(--sig)}
+
+.zone{background:var(--zone)}
+.jobs{display:grid;border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(16px,3vw,48px);padding:28px 0;border-bottom:1px solid var(--line)}
+.job .co{font:700 30px/1.1 "Space Grotesk",sans-serif}
+.job .when{color:var(--mute);font-size:15px;margin-top:6px}
+.job ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.edu{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(16px,3vw,48px);padding:28px 0;border-bottom:1px solid var(--line)}
+.edu .co{font:700 24px/1.15 "Space Grotesk",sans-serif}
+.edu p{color:var(--mute);margin-top:4px}
+.where{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.where span{font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.plink{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-weight:600;color:var(--cobt);text-decoration:none}
+.plink:hover{text-decoration:underline}
+.award{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--cobt)}
+
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.prod{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;padding:16px;background:var(--panel)}
+.prod .viz{min-height:0;padding:clamp(12px,2vw,24px);display:block}
+.prod .w2 img{display:block;width:100%;height:auto;aspect-ratio:1200/750;object-fit:cover;object-position:top}
+.wb .url{font-weight:500;color:var(--mute);font-size:13px}
+.pmeta{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:20px 8px 8px}
+.pmeta .logo{width:52px;height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:8px}
+.pmeta p{color:var(--mute);margin-top:8px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.tool{border:1px solid var(--line);border-radius:20px;padding:20px}
+.tool h3{font-size:20px}
+.tool p{color:var(--mute);font-size:15px;margin-top:8px}
+
+.skills{display:grid;border-top:2px solid var(--ink)}
+.sk{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.sk b{font:600 17px "Space Grotesk",sans-serif}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{padding:5px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+
+.contact{color:#fff;background:radial-gradient(700px 400px at 85% 20%,rgba(48,92,255,.55),transparent 65%),linear-gradient(180deg,#081150,#070a1c)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(36px,5vw,60px)}
+.contact p{color:#dfe5ff;margin-top:14px;max-width:56ch}
+.clist{display:grid;gap:10px}
+.clist a{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 20px;border:1.5px solid rgba(255,255,255,.4);border-radius:16px;text-decoration:none;font-weight:600}
+.clist a:hover{background:rgba(255,255,255,.1)}
+.clist small{font-weight:400;color:#c9d2f5;font-size:13px;overflow-wrap:anywhere;text-align:right}
+footer{background:#070a1c;border-top:1px solid var(--line);color:#a9b3db;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:20px max(5vw,16px);max-width:none}
+
+@media(max-width:900px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:minmax(0,1fr)}.g4{display:none}}
+@media(max-width:860px){.row,.featxt{grid-template-columns:minmax(0,1fr)}.row.flip .viz{order:0}}
+@media(max-width:760px){.edu{grid-template-columns:minmax(0,1fr)}.hero .top,.head,.contact .wrap,.prods{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr)}.sk{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:600px){nav{padding-left:6px}nav .me{display:none}nav .links a{padding:9px 9px;font-size:13px}.story{grid-template-columns:minmax(0,1fr)}.stage{height:300px}.rig{inset:0 -34% -10% -34%;transform:scale(.6) rotateX(24deg) rotateY(-14deg) rotateZ(3deg)}.rbg,.shg{grid-template-columns:minmax(0,1fr)}.rbs{border-right:0;border-bottom:1px solid var(--line)}.fl{padding:0 14px 14px}.runp{margin-left:6%}.modl{width:80%;right:0}.provs{grid-template-columns:minmax(0,1fr)}.tb th:nth-child(3),.tb td:nth-child(3){display:none}.viz{padding:14px;min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.dk{clip-path:inset(0 50% 0 0)}.modl{opacity:1}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="me" href="#top">Deepak Sharma</a>
+  <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#products">Products</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Deepak Sharma</h1>
+        <p class="role">Frontend engineer at Druva · React, Next.js, TypeScript</p>
+        <p class="intro">I build the screens security teams use when something goes wrong: identity threat analysis, ransomware recovery and recovery runbooks, plus the shared charts and design system underneath them.</p>
+        <div class="cta"><a class="btn solid" href="#work">See selected work</a><a class="btn" href="#contact">Get in touch</a></div>
+        <div class="where"><span>Pune, India</span><span>Open to Gurgaon / Delhi NCR</span><span>Remote or hybrid</span></div>
+      </div>
+      <div class="figs" aria-label="Highlights">
+        <div><b>4+ yrs</b><span>Building enterprise React and Next.js apps</span></div>
+        <div><b>90%+</b><span>Unit-test coverage, driven across 5 repos</span></div>
+        <div><b>30 → 5 min</b><span>Claim review time after my redesign</span></div>
+        <div><b>2×</b><span>All Star award at Druva this year</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="rig" id="rig"><div class="sway">
+      <div class="gp g1"><h4>Risk trend · 30 days</h4><div class="bars" id="hb"></div></div>
+      <div class="gp g2"><h4>Identity activity timeline <em>4 linked changes</em></h4><svg id="hs" viewBox="0 0 600 260"></svg></div>
+      <div class="gp g3"><h4>Recovery plan</h4><ol class="st"><li class="ok">Plan details</li><li class="ok">Snapshot selection</li><li class="now">Target environment</li><li>Recovery settings</li><li>Run and report</li></ol></div>
+      <div class="gp g4"><h4>Theme tokens</h4><div class="sw"><i style="background:#eef1ff"></i><i style="background:#1240e0"></i><i style="background:#ff7a45"></i><i style="background:#4ad295"></i></div></div>
+    </div></div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Selected work</h2>
+      <p>Each piece comes with a small working sketch of what it does. The names and numbers inside the sketches are made up; the descriptions are real.</p>
+    </div>
+
+    <article class="row feat">
+      <div class="viz">
+        <div class="tilt" id="ftilt">
+          <div class="w2">
+            <div class="wb"><span class="d"><i></i><i></i><i></i></span>How one account took over admin access<em>Sample investigation</em></div>
+            <div class="leg"><span><i style="background:var(--sig)"></i>The attack, step by step</span><span><i style="background:var(--line)"></i>Everyday activity</span><span><i style="background:var(--ok);border-radius:2px;transform:rotate(45deg);width:9px;height:9px"></i>Clean backup</span><span><i style="background:var(--mute);border-radius:2px;transform:rotate(45deg);width:9px;height:9px"></i>Later backups</span></div>
+            <div class="fig"><svg id="tl" role="img" aria-label="Timeline for November. Among hundreds of everyday events, four linked steps stand out: an unusual sign-in on Nov 4, a group change on Nov 12, an admin role on Nov 19 and a new app on Nov 26. The last clean backup is from Nov 2."></svg></div>
+            <ol class="story" id="story">
+              <li><b><i>1</i>Unusual sign-in</b><p>r.mehta signs in from a country they have never used.</p></li>
+              <li><b><i>2</i>Joins an admin group</b><p>The account is added to Finance admins.</p></li>
+              <li><b><i>3</i>Gets full control</b><p>That group is given the Global admin role.</p></li>
+              <li><b><i>4</i>Leaves a back door</b><p>A new app is created that keeps access even after a password reset.</p></li>
+            </ol>
+            <p class="sum">The timeline picks these four linked changes out of hundreds of ordinary ones, and shows the <b>last clean backup (Nov 2)</b> to restore from.</p>
+          </div>
+        </div>
+      </div>
+      <div class="featxt">
+        <div>
+          <span class="tag">Druva · Shared chart library</span>
+          <h3>A timeline engine for identity investigations</h3>
+          <p>Investigators need to see who changed what, in which order, across users, groups, apps and roles, and how each change links to the next. No off-the-shelf chart did that, so I built a generic one on amCharts 5 that several product screens now share.</p>
+          <div class="kpi"><div><b>1 engine</b><span>shared by several product screens</span></div><div><b>1000s</b><span>of events per analysis, kept smooth</span></div></div>
+        </div>
+        <ul>
+          <li>A row for each kind of identity, with related changes linked across rows and busy moments grouped into badges you can drill into.</li>
+          <li>Links coloured by severity, backups marked on the time axis, and quiet periods collapsed so the activity fills the width.</li>
+          <li>Draws only what is on screen and zooms on scroll, so analyses with thousands of events stay smooth.</li>
+          <li>Built from small, separately tested modules (axes, overlays, zoom, tooltips, grouping and filtering) so other teams can extend it safely.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="viz"><div class="tilt">
+        <div class="w2">
+          <div class="wb"><span class="d"><i></i><i></i><i></i></span>New recovery plan<em class="okc">Step <span id="rbn">1</span> of 5</em></div>
+          <div class="rbg">
+            <ol class="rbs" id="rbs"><li>Plan details</li><li>Snapshot selection</li><li>Target environment</li><li>Recovery settings</li><li>Run and report</li></ol>
+            <div class="tree"><div class="fo">vcenter-east</div><div class="fo l1">Datacenter 1</div><div class="fo l2">Finance VMs</div><div class="l3 ck">fin-db-01</div><div class="l3 ck">fin-app-02</div><div class="l3">fin-web-03</div><div class="fo l2">HR VMs</div></div>
+          </div>
+        </div>
+        <div class="w2 runp">
+          <h5>Recovery run <span class="add">Running</span></h5>
+          <div class="rr"><span>VMware</span><span class="t"><i style="--w:100%;--dl:0s"></i></span><span>3 VMs</span></div>
+          <div class="rr"><span>OneDrive</span><span class="t"><i style="--w:86%;--dl:.4s"></i></span><span>42</span></div>
+          <div class="rr"><span>Exchange</span><span class="t"><i style="--w:72%;--dl:.8s"></i></span><span>38</span></div>
+          <div class="rr"><span>SharePoint</span><span class="t"><i style="--w:58%;--dl:1.2s"></i></span><span>12</span></div>
+          <div class="rr"><span>Teams</span><span class="t"><i style="--w:40%;--dl:1.6s"></i></span><span>9</span></div>
+        </div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">Druva · Cyber Recovery runbooks</span>
+        <h3>Recovery plans for five workloads</h3>
+        <p>Admins plan a clean recovery before an attack, then run it in one step. I built the frontend from the listing page to the job report.</p>
+        <ul>
+          <li>A plan wizard: details with name checks, snapshot selection, target environment and recovery settings.</li>
+          <li>A VMware target picker over the vCenter folder tree, and post-boot scripts with file validation.</li>
+          <li>Extended to OneDrive, Exchange Online, SharePoint and Teams, each with its own forms, quotas and report columns.</li>
+          <li>Filters that persist across pages, licence-aware actions and FedRAMP cloud support.</li>
+        </ul>
+        <div class="kpi"><div><b>5</b><span>workloads: VMware and four Microsoft 365 apps</span></div></div>
+      </div>
+    </article>
+
+    <article class="row flip">
+      <div class="viz"><div class="tilt">
+        <div class="w2">
+          <div class="wb"><span class="d"><i></i><i></i><i></i></span>New identity analysis</div>
+          <div class="provs" id="provs">
+            <div class="prov"><i style="background:#0b6bcb">E</i>Entra ID<small>Backups ready</small></div>
+            <div class="prov"><i style="background:#4b3fbf">AD</i>Active Directory<small>Backups ready</small></div>
+            <div class="prov"><i style="background:#14806a">O</i>Okta<small>Backups ready</small></div>
+          </div>
+          <div class="chips"><span>Last 30 days</span><span>1,240 users</span><span>86 groups</span><span>312 apps</span></div>
+          <div class="ana"><div class="ring"></div><div><b>Analysing activity</b><small>Opens into the timeline when ready. Safe to leave this page.</small></div></div>
+        </div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">Druva · Identity Resiliency</span>
+        <h3>Identity threat analysis, from LLD to launch</h3>
+        <p>Analyses of Entra ID, Active Directory and Okta activity run for minutes, then open into the timeline above.</p>
+        <ul>
+          <li>Analyses you can bookmark and share by link, and a link from another product that pre-fills a new one.</li>
+          <li>Guards so late or replaced responses never overwrite newer results; shared request cancelling and debounced search.</li>
+          <li>Role-based permissions, licence-aware providers, an onboarding guide and CSV report export.</li>
+        </ul>
+        <div class="kpi"><div><b>3</b><span>identity providers in one flow</span></div></div>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="viz"><div class="tilt xp">
+        <div class="w2">
+          <div class="wb"><span class="d"><i></i><i></i><i></i></span>Identity backups</div>
+          <table class="tb"><thead><tr><th>Backup</th><th>Record changes</th><th>Threat activity</th></tr></thead>
+          <tbody>
+            <tr><td>Nov 30, 02:00</td><td class="n"><span class="add">+12</span> <span class="del">−3</span> <span class="mod">~8</span></td><td><span class="sev">2 high</span></td></tr>
+            <tr><td>Nov 29, 02:00</td><td class="n"><span class="add">+4</span> <span class="del">−0</span> <span class="mod">~2</span></td><td><span class="sev lo">1 low</span></td></tr>
+            <tr><td>Nov 28, 02:00</td><td class="n"><span class="add">+1</span> <span class="del">−1</span> <span class="mod">~5</span></td><td>—</td></tr>
+            <tr><td>Nov 27, 02:00</td><td class="n"><span class="add">+0</span> <span class="del">−0</span> <span class="mod">~1</span></td><td>—</td></tr>
+          </tbody></table>
+        </div>
+        <div class="w2 modl">
+          <h5>Risk and MITRE TTPs trend</h5>
+          <small>Loaded at runtime from another app</small>
+          <div class="bars" id="mb"></div>
+        </div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">Druva · Cross-product identity risk</span>
+        <h3>One feature, five codebases</h3>
+        <p>Identity backups in a second Druva product now show record changes and MITRE TTP activity for every backup.</p>
+        <ul>
+          <li>Risk trend charts and a backup risk view, shipped as a micro-frontend plus shared table cells.</li>
+          <li>The host loads it lazily, with a timeout and a retry inside the modal, so a slow module never breaks the page.</li>
+          <li>The backup viewer reuses cached data, so closing it doesn't reload the list underneath.</li>
+        </ul>
+        <div class="kpi"><div><b>5</b><span>codebases, one consistent feature</span></div></div>
+      </div>
+    </article>
+
+    <article class="row flip">
+      <div class="viz"><div class="tilt th" id="th"></div></div>
+      <div class="txt">
+        <span class="tag">Druva · Design system</span>
+        <h3>Re-theming six apps on semantic tokens</h3>
+        <p>Hard-coded colours, one-off SVGs and old charts had spread across the product. Now every app takes its colours from one set of tokens, ready for dark mode.</p>
+        <ul>
+          <li>Moved every app to the new version of the company component library.</li>
+          <li>Mapped hard-coded colours to semantic tokens with UX, and replaced ad-hoc SVGs with library icons and illustrations.</li>
+          <li>Migrated charts to amCharts 5 with theme rules from the same tokens, and scoped chart styles so they can't override global ones.</li>
+        </ul>
+        <div class="kpi"><div><b>6</b><span>apps on one theme</span></div></div>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="viz"><div class="tilt">
+        <div class="w2">
+          <div class="wb"><span class="d"><i></i><i></i><i></i></span>Claim review · CLM-20481<em>2 fields to check</em></div>
+          <div class="shg">
+            <div class="doc" id="doc"><div class="dl h"></div><div class="dl" style="width:80%"></div><div class="dl" style="width:66%"></div><div class="dl" style="width:90%"></div><div class="dl" style="width:50%"></div><div class="dl" style="width:84%"></div><div class="dl" style="width:72%"></div><div class="dl" style="width:58%"></div><div class="dl" style="width:88%"></div><div class="dl" style="width:40%"></div><div class="hl" id="hl"></div></div>
+            <div class="fl" id="fl"></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="txt">
+        <span class="tag">Perceptiviti · Sherlock IPA</span>
+        <h3>Claims review that removes the search</h3>
+        <p>Reviewers compared scanned claim documents with extracted fields by hand, which took about 30 minutes a claim.</p>
+        <ul>
+          <li>A split screen: clicking a field highlights exactly where it came from on the scan.</li>
+          <li>Fields with low extraction confidence are flagged, so reviewers check about 10 fields instead of 100.</li>
+          <li>Crop and rotate in the browser for skewed scans, with no re-upload.</li>
+        </ul>
+        <div class="kpi"><div><b>30 → 5 min</b><span>per claim, for three insurers</span></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band zone" id="experience">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2><p>Two companies: a security platform at scale, and an insurance-analytics startup where I started as an intern and went on to build products end to end.</p></div>
+    <div class="jobs">
+      <div class="job">
+        <div><div class="co">Druva</div><div class="when">SDE II · Dec 2024 – present<br>Security and cyber-resilience</div></div>
+        <div>
+          <ul>
+            <li>Built the core frontend for Identity Resiliency across Entra ID, Active Directory and Okta, from LLD to general availability.</li>
+            <li>Built Cyber Recovery runbooks: a multi-step recovery-plan wizard for VMware, then Microsoft 365 (OneDrive, Exchange Online, SharePoint, Teams), with quotas, licensing, run and report.</li>
+            <li>Wrote the shared amCharts 5 timeline and activity-graph library used by the identity screens.</li>
+            <li>Shipped identity risk trends and MITRE TTP activity into a second Druva product as a lazy-loaded micro-frontend, across five codebases.</li>
+            <li>Extended ransomware quarantine to AWS EC2 and EBS, with per-snapshot data lock and CSV import.</li>
+            <li>Re-themed six apps onto the new component library and semantic design tokens, and migrated charts from amCharts v4 to v5.</li>
+            <li>Led the push to 90%+ unit-test coverage across five repos; also worked on session handling, role-based permissions and FedRAMP compliance.</li>
+          </ul>
+          <span class="award">All Star award, twice in 2026</span>
+        </div>
+      </div>
+      <div class="job">
+        <div><div class="co">Perceptiviti</div><div class="when">Frontend engineer · Jul 2022 – Nov 2024<br>Intern · Jan 2022 – Jul 2022<br>Insurance analytics</div></div>
+        <div>
+          <ul>
+            <li>Sherlock IPA: a split-pane claims-review UI over Amazon Textract output that cut review from about 30 minutes to 4–5 per claim, for three insurers.</li>
+            <li>A KYC platform with an accessible (WCAG 2.1 AA) admin dashboard, live for 10 enterprise clients within a month.</li>
+            <li>Rebuilt the company site from Django templates to Next.js static generation on CloudFront: load time from about 5 s to under 1 s.</li>
+            <li>Sherlock Analytics: dashboards drawn from backend JSON, and a query builder so clients made reports without a deployment.</li>
+            <li>Raised test coverage from 60% to 85% and mentored three engineers on React Testing Library.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="edu">
+        <div><div class="co">Education</div></div>
+        <div><b>B.Tech, Electrical Engineering</b><p>J.C. Bose University of Science and Technology, YMCA, Faridabad · Graduated May 2022 · CGPA 7.5</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="products">
+  <div class="wrap">
+    <div class="head"><h2>Things I build on my own</h2><p>Two products I built and run outside work, and the internal tools I've made so my team ships with less friction.</p></div>
+    <div class="prods">
+      <div class="prod">
+        <div class="viz"><div class="tilt"><div class="w2"><div class="wb"><span class="d"><i></i><i></i><i></i></span><span class="url">unwatch.in</span></div><img src="assets/unwatch.jpg" alt="Unwatch homepage: Stop watching tutorials. Start learning from them." loading="lazy" width="1200" height="750"></div></div></div>
+        <div class="pmeta"><img class="logo" src="assets/unwatch-logo.svg" alt="Unwatch logo" width="52" height="52">
+          <div><h3>Unwatch</h3><p>Turns any YouTube video or playlist into a lesson, full text or quick notes, with the code, formulas and diagrams read straight from the screen by Gemini's multimodal API. 90 users and its first paying customer, with per-plan quotas, budget caps and per-call cost tracking.</p><a class="plink" href="https://unwatch.in">Visit unwatch.in</a></div>
+        </div>
+      </div>
+      <div class="prod">
+        <div class="viz"><div class="tilt"><div class="w2"><div class="wb"><span class="d"><i></i><i></i><i></i></span><span class="url">pdfboat.com</span></div><img src="assets/pdfboat.jpg" alt="PDFboat homepage: Smooth sailing for your PDFs." loading="lazy" width="1200" height="750"></div></div></div>
+        <div class="pmeta"><img class="logo" src="assets/pdfboat-logo.svg" alt="PDFboat logo" width="52" height="52">
+          <div><h3>PDFboat</h3><p>Free PDF tools that run entirely in the browser, so files never leave the device: merge PDFs, delete pages, convert PDF to Word or text, and turn a GitHub repository into a PDF.</p><a class="plink" href="https://pdfboat.com">Visit pdfboat.com</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="tool"><h3>Code health dashboard</h3><p>React and Express app that clones, analyses and scores our UI codebases: tests, coverage, lint, code smells and refactor hotspots, with refresh progress shared across users.</p></div>
+      <div class="tool"><h3>API mock server</h3><p>A local mock with passthrough proxy that turns hard-to-reach states (failed jobs, zero results, 100,000-row pagination) into a dropdown. 41 smoke assertions.</p></div>
+      <div class="tool"><h3>AI feature workflow</h3><p>Rules, templates and workflows for AI-assisted feature work across several UI codebases, so analysis, design and tests follow one consistent path.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2><p>What I reach for, grouped by the job it does.</p></div>
+    <div class="skills" id="sk"></div>
+  </div>
+</section>
+</main>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something careful.</h2>
+      <p>I'm most at home in design-system work, performance and accessibility, and in features with hard state behind a simple screen. Happy to talk about frontend roles in Gurgaon or Delhi NCR, remote or hybrid.</p>
+    </div>
+    <div class="clist">
+      <a href="mailto:deepakfeb25@gmail.com">Email <small>deepakfeb25@gmail.com</small></a>
+      <a href="https://www.linkedin.com/in/sharma-deepak-ymca/">LinkedIn <small>in/sharma-deepak-ymca</small></a>
+      <a href="https://github.com/deepak481/">GitHub <small>github.com/deepak481</small></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Deepak Sharma</span><span>Built by hand, no framework</span></div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+const sk=[["Languages","JavaScript (ES2023)","TypeScript","HTML","CSS / SCSS"],["Frameworks","React","Next.js","Redux / Redux Toolkit","TanStack Query","React Router"],["Architecture","Module Federation","Micro-frontends","Config-driven UI","Code splitting"],["Design systems","Design tokens","Theming","styled-components","amCharts 5","Component libraries"],["Quality","Jest","React Testing Library","Accessibility (WCAG 2.1 AA)","Core Web Vitals"],["Platform","Node.js","Express","Webpack / CRACO","Vite","AWS CloudFront"],["AI","Gemini API","Claude Code","Cursor","Cost and quota controls"]];
+document.getElementById('sk').innerHTML=sk.map(r=>`<div class="sk"><b>${r[0]}</b><div class="pills">${r.slice(1).map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const stack=(n,h,cols)=>Array.from({length:n},()=>{const a=8+rnd()*h,b=rnd()*h*.6,c=rnd()*h*.4;return `<div><i style="height:${a}%;background:${cols[0]}"></i><i style="height:${b}%;background:${cols[1]}"></i><i style="height:${c}%;background:${cols[2]}"></i></div>`}).join('');
+document.getElementById('hb').innerHTML=stack(10,40,['#86a0ff','#ffc24a','#ff7a45']);
+document.getElementById('mb').innerHTML=stack(9,40,['var(--cobt)','var(--amb)','var(--sig)']);
+
+/* hero mini timeline */
+{
+ const P=[[90,62],[250,122],[410,182],[540,242]];let o='';
+ for(let i=0;i<4;i++){o+=`<rect x="0" y="${32+i*60}" width="600" height="60" fill="rgba(255,255,255,${i%2?.02:.06})"/>`;for(let k=0;k<16;k++)o+=`<circle cx="${20+rnd()*560}" cy="${44+i*60+rnd()*36}" r="3.2" fill="rgba(255,255,255,.28)"/>`;}
+ o+=`<path d="M40 14l7 7-7 7-7-7z" fill="#4ad295"/><line x1="40" x2="40" y1="28" y2="260" stroke="#4ad295" stroke-dasharray="4 5"/>`;
+ o+=`<path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#ff7a45" stroke-width="4" stroke-linejoin="round"/>`;
+ P.forEach((p,i)=>{o+=`<circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#ff7a45" stroke="#121c4e" stroke-width="4"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Inter,sans-serif">${i+1}</text>`});
+ document.getElementById('hs').innerHTML=o;
+}
+
+/* pointer-driven 3D */
+document.getElementById('ftilt').style.transform='rotateX(calc(3deg - var(--ty,0)*4deg)) rotateY(calc(var(--tx,0)*5deg))';
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+ const stage=document.getElementById('stage'),rig=document.getElementById('rig');
+ document.querySelector('.hero').addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();rig.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));rig.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));});
+ for(const v of document.querySelectorAll('.viz')){const t=v.querySelector('.tilt');
+  v.addEventListener('pointermove',e=>{const r=v.getBoundingClientRect();t.style.setProperty('--tx',((e.clientX-r.left)/r.width-.5).toFixed(3));t.style.setProperty('--ty',((e.clientY-r.top)/r.height-.5).toFixed(3));});
+  v.addEventListener('pointerleave',()=>{t.style.setProperty('--tx',0);t.style.setProperty('--ty',0);});}
+}
+
+/* investigation timeline */
+const lanes=["Users","Groups","Roles","Apps"];
+const steps=[[0,.12,"Unusual sign-in","Nov 4","r.mehta signs in from a new country"],[1,.38,"Joins admin group","Nov 12","Added to Finance admins"],[2,.62,"Gets Global admin","Nov 19","Finance admins given the Global admin role"],[3,.86,"Back-door app","Nov 26","New app keeps access after a password reset"]];
+const snaps=[[.04,1],[.5,0],[.95,0]];
+const noise=lanes.map(()=>Array.from({length:26},()=>rnd()));
+const lis=[...document.querySelectorAll('#story li')];
+let act=reduce?-1:0;
+const s=document.getElementById('tl');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<640,L=narrow?58:80,R=16,T=44,B=30,iw=W-L-R,rh=(H-T-B)/lanes.length;
+ const X=t=>L+t*iw,Y=i=>T+i*rh+rh/2;
+ const cw=narrow?0:Math.min(190,iw*.24),ch=44;
+ const cx=t=>Math.min(Math.max(X(t),L+cw/2+4),W-R-cw/2-4);
+ let o='';
+ lanes.forEach((r,i)=>{o+=`<rect x="${L}" y="${T+i*rh}" width="${iw}" height="${rh}" fill="${i%2?'var(--card)':'var(--panel)'}"/><text x="${L-10}" y="${Y(i)+4}" text-anchor="end">${r}</text>`;
+  noise[i].forEach((t,k)=>{o+=`<circle cx="${X(t)}" cy="${Y(i)+((k%3)-1)*rh*.22}" r="3.5" fill="var(--line)"/>`});});
+ snaps.forEach(([t,clean])=>{const x=X(t),c=clean?'var(--ok)':'var(--mute)';o+=`<g><title>${clean?'Last clean backup, Nov 2':'Backup'}</title><line x1="${x}" x2="${x}" y1="${T-8}" y2="${H-B}" stroke="${c}" stroke-dasharray="3 4" opacity="${clean?1:.5}"/><rect x="${x-5}" y="${T-22}" width="10" height="10" transform="rotate(45 ${x} ${T-17})" fill="${c}"/></g>`;
+  if(clean)o+=`<text x="${x+12}" y="${T-12}" style="fill:var(--ok)">${narrow?'Clean':'Last clean backup'}</text>`;});
+ for(let k=1;k<steps.length;k++){const a=steps[k-1],b=steps[k];
+  const x1=narrow?X(a[1]):cx(a[1]),y1=Y(a[0])+(narrow?0:ch/2),x2=narrow?X(b[1]):cx(b[1])-cw/2,y2=Y(b[0]),r=10;
+  o+=narrow?`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--sig)" stroke-width="2.5"/>`:`<path d="M${x1} ${y1}V${y2-r}Q${x1} ${y2} ${x1+r} ${y2}H${x2}" fill="none" stroke="var(--sig)" stroke-width="2.5"/>`;}
+ steps.forEach((st,k)=>{const on=k===act,y=Y(st[0]),tip=`<title>${k+1}. ${esc(st[2])}, ${st[3]}: ${esc(st[4])}</title>`;
+  if(narrow){const x=X(st[1]);o+=`<g>${tip}<circle cx="${x}" cy="${y}" r="${on?14:12}" fill="var(--sig)" stroke="var(--card)" stroke-width="3"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">${k+1}</text></g>`;return}
+  const x=cx(st[1])-cw/2;
+  o+=`<g>${tip}<rect x="${x}" y="${y-ch/2}" width="${cw}" height="${ch}" rx="8" fill="var(--card)" stroke="var(--sig)" stroke-width="${on?3:1.5}"/><circle cx="${x+18}" cy="${y}" r="11" fill="var(--sig)"/><text x="${x+18}" y="${y+4.5}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">${k+1}</text><text class="lab" data-w="${cw-46}" x="${x+36}" y="${y-3}" style="fill:var(--ink);stroke:none;font-weight:600">${esc(st[2])}</text><text x="${x+36}" y="${y+14}" style="stroke:none">${st[3]}</text></g>`;});
+ const days=narrow?["Nov 1","Nov 15","Nov 30"]:["Nov 1","Nov 8","Nov 15","Nov 22","Nov 30"];
+ days.forEach((d,i)=>{o+=`<text x="${X(i/(days.length-1))}" y="${H-8}" text-anchor="${i==0?'start':i==days.length-1?'end':'middle'}">${d}</text>`});
+ s.innerHTML=o;
+ for(const t of s.querySelectorAll('text.lab')){const max=+t.dataset.w,full=t.textContent;let n=full.length;while(n>3&&t.getComputedTextLength()>max){n--;t.textContent=full.slice(0,n)+'…';}}
+ lis.forEach((li,k)=>li.classList.toggle('on',k===act));
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* theme minis */
+document.getElementById('th').innerHTML=Array.from({length:6},(_,i)=>{const b=[40+rnd()*50,20+rnd()*60,30+rnd()*60];const k=`<div class="tp"></div><div class="sd"></div><div class="bd">${b.map(h=>`<i style="height:${h}%"></i>`).join('')}</div>`;return `<div class="mini"><div class="sk2 lt">${k}</div><div class="sk2 dk" style="--dl:${i*.35}s">${k}</div></div>`}).join('')+`<div class="tokr"><span><i style="background:var(--ink)"></i>text-primary</span><span><i style="background:var(--panel)"></i>surface</span><span><i style="background:var(--cobt)"></i>action</span><span><i style="background:var(--sig)"></i>severity-high</span></div>`;
+
+/* runbook, providers, claim review */
+const rbs=[...document.querySelectorAll('#rbs li')],rbn=document.getElementById('rbn');
+const provs=[...document.querySelectorAll('#provs .prov')];
+const fields=[["Policy number","PL-4471-0932",98,1],["Claim date","12 Nov 2024",96,3],["Hospital name","St. Mary's General",71,5],["Total amount","₹1,84,250",64,7],["Diagnosis code","J18.9",93,8]];
+const fl=document.getElementById('fl'),hl=document.getElementById('hl'),doc=document.getElementById('doc');
+fl.innerHTML=fields.map(f=>`<div class="fr${f[2]<80?' low':''}"><b>${f[0]}</b><span class="c">${f[2]}%</span><small>${esc(f[1])}</small></div>`).join('');
+const frs=[...fl.children],lines=doc.querySelectorAll('.dl');
+let tick=0;
+const step=()=>{
+ const r=tick%5;rbs.forEach((li,k)=>{li.className=k<r?'ok':k===r?'now':''});rbn.textContent=r+1;
+ provs.forEach((p,k)=>p.classList.toggle('on',k===tick%3));
+ const f=tick%fields.length,ln=lines[fields[f][3]];hl.style.top=(ln.offsetTop-6)+'px';hl.classList.toggle('low',fields[f][2]<80);frs.forEach((e,k)=>e.classList.toggle('on',k===f));
+ if(act>=0)act=tick%steps.length;
+ draw();
+};
+step();
+if(!reduce)setInterval(()=>{tick++;step()},2200);
+}
+</script>
+</body>
+</html>
